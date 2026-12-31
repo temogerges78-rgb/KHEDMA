@@ -27,7 +27,7 @@ async function load(){let{data,error}=await db.from('services').select('id,title
 $('filters').onclick=e=>{let b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));load()};
 $('search').onclick=()=>{query=$('q').value.trim().toLowerCase();load()};$('q').onkeydown=e=>{if(e.key==='Enter')$('search').click()};
 $('serviceForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.currentTarget);let{error}=await db.from('services').insert({owner_id:user.id,title:f.get('title').trim(),category:f.get('category'),price:Number(f.get('price')),currency:f.get('currency'),description:f.get('description').trim(),status:'pending'});if(error)notice($('formMsg'),error.message,true);else{notice($('formMsg'),'تم إرسال الخدمة للمراجعة بنجاح.');e.currentTarget.reset()}};
-db.auth.onAuthStateChange(()=>refresh());
-if(KEY==='sb_publishable_4cFhmNNuh0J4SGZmz6DZsw_30-IAbkt'){ $('config').classList.remove('hidden');notice($('config'),'ضع Publishable Key داخل المتغير KEY في الكود قبل رفعه.',true)}
+db.auth.onAuthStateChange(()=>{setTimeout(()=>refresh(),0)});
+if(!KEY){ $('config').classList.remove('hidden');notice($('config'),'أضف Publishable Key داخل المتغير KEY في الكود قبل رفعه.',true)}
 await refresh();await load();
 </script></body></html>
